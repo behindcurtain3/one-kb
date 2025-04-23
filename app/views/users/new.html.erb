@@ -1,0 +1,37 @@
+<%= render 'shared/form_styling' %>
+
+<h1>Register</h1>
+
+<%= form_for @user, url: register_path do |f| %>
+  <% if @user.errors.any? %>
+    <div class="alert alert-danger">
+      <h2><%= pluralize(@user.errors.count, "error") %>:</h2>
+      <ul>
+        <% @user.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :name %>
+    <%= f.text_field :subdomain, placeholder: "site-name" %>
+  </div>
+
+  <div>
+    <%= f.label :password %>
+    <%= f.password_field :password, placeholder: "password" %>
+  </div>
+
+  <div>
+    <%= f.label :password_confirmation %>
+    <%= f.password_field :password_confirmation, placeholder: "password" %>
+  </div>
+
+  <div>
+    <%= f.submit "Register" %>
+  </div>
+<% end %>
+
+<p>Have an account? <%= link_to "Login here", login_path %> or go <%= link_to "Home", root_path %></p>

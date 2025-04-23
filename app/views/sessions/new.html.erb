@@ -1,0 +1,21 @@
+<%= render 'shared/form_styling' %>
+
+<h1>Login</h1>
+
+<%= form_tag login_path do %>
+  <div>
+    <%= label_tag :name %>
+    <%= text_field_tag :subdomain, nil, placeholder: "site-name" %>
+  </div>
+
+  <div>
+    <%= label_tag :password %>
+    <%= password_field_tag :password, nil, placeholder: "password" %>
+  </div>
+
+  <div>
+    <%= submit_tag "Login" %>
+  </div>
+<% end %>
+
+<p>Don't have an account? <%= link_to "Register here", register_path %> or go <%= link_to "Home", root_path %></p>

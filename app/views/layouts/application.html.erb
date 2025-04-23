@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>1kilobyte.com</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      .c { width: 80%; text-align: center; margin: auto; }
+    </style>
+  </head>
+
+  <body>
+    <div class="c">
+      <% flash.each do |type, message| %>
+        <div class="al al-<%= type %>">
+          <%= message %>
+        </div>
+      <% end %>
+
+      <%= yield %>
+    </div>
+  </body>
+</html>

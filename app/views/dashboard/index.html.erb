@@ -1,0 +1,50 @@
+<h1>Dashboard</h1>
+<h3>Your Site: <a href="http://<%= current_user.subdomain %>.1kilobyte.com" target="_blank"><%= current_user.subdomain %>.1kilobyte.com</a></h3>
+
+<%= form_with(model: current_user, url: content_path, local: true) do |f| %>
+  <div>
+    <%= f.label :content, "Site Content:" %> using <span id="content-size">0</span> of 1024 bytes<br/>
+    <%= f.text_area :content, rows: 20, cols: 80, id: 'content-textarea' %>
+  </div>
+  <div id="error-message" style="color: red;"></div>
+  <br/>
+  <%= f.submit "Save", id: 'save-button' %>
+<% end %>
+<br/>
+<%= form_with(url: logout_path, method: :delete, local: true) do |f| %>
+  <%= f.submit "Logout", data: { confirm: 'Are you sure you want to logout?' } %>
+<% end %>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var textarea = document.getElementById('content-textarea');
+    var errorMessage = document.getElementById('error-message');
+    var saveButton = document.getElementById('save-button');
+    var contentSize = document.getElementById('content-size');
+
+    function updateContentSize() {
+      var size = new Blob([textarea.value]).size;
+      contentSize.textContent = size;
+      return size;
+    }
+
+    function validate() {
+      var content = textarea.value;
+      var size = updateContentSize();
+
+      if (size > 1024) {
+        errorMessage.textContent = 'Content exceeds 1 kilobyte limit';
+        saveButton.disabled = true;
+      } else if (/<script|<link|<iframe|src=|href=/.test(content)) {
+        errorMessage.textContent = 'External resources and scripts are not allowed';
+        saveButton.disabled = true;
+      } else {
+        errorMessage.textContent = '';
+        saveButton.disabled = false;
+      }
+    }
+
+    textarea.addEventListener('input', validate);
+    validate(); // Initial validation
+  });
+</script>
